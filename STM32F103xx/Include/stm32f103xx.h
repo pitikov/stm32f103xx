@@ -641,6 +641,25 @@ enum {
 #define AFIO_EXTICRx_PF(n)    (uint32_t)(0x5U << (n & 0xF))
 #define AFIO_EXTICRx_PG(n)    (uint32_t)(0x6U << (n & 0xF))
 
+/*---------------------------------------------------------------------------
+CRC calculation unit
+----------------------------------------------------------------------------*/
+typedef struct {
+  __IOM uint32_t  DR;   // Data register (CRC_DR)
+  __IOM uint32_t  IDR;  // Independent data register (CRC_IDR)
+  __IOM uint32_t  CR;   // Control register (CRC_CR)
+} CRC_TypeDef;
+
+// Data register (CRC_DR)
+#define CRC_DR_DR       (uint32_t)(0xFFFFFFFFUL)  // Data register bits
+
+// Independent data register (CRC_IDR)
+#define CRC_TDR_IDR     (uint32_t)(0x000000FFUL)  // General-purpose 8-bit data register bits
+
+// Control register (CRC_CR)
+#define CRC_CR_RESET    (uint32_t)(0x00000001UL)  // RESET bit
+
+
 // AF remap and debug I/O configuration register2 (AFIO_MAPR2)
 // INFO: MAPR2 Not used for STM32F103C8
 
@@ -766,6 +785,7 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define GPIOD             ((GPIO_TypeDef *) GPIOD_BASE)
 #define GPIOE             ((GPIO_TypeDef *) GPIOE_BASE)
 #define AFIO              ((AFIO_TypeDef *) AFIO_BASE)
+#define CRC               ((CRC_TypeDef *)) CRC_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
