@@ -541,8 +541,108 @@ enum {
 };
 
 // AF remap and debug I/O configuration register (AFIO_MAPR)
+#define AFIO_MAPR_SWJ_CFG             (uint32_t)(7<<24)   // Serial wire JTAG configuration
+#define AFIO_MAPR_ADC2_ETRGREG_REMAP  (uint32_t)(1<<20)   // ADC 2 external trigger regular conversion remapping
+#define AFIO_MAPR_ADC2_ETRGINJ_REMAP  (uint32_t)(1<<19)   // ADC 2 external trigger injected conversion remapping
+#define AFIO_MAPR_ADC1_ETRGREG_REMAP  (uint32_t)(1<<18)   // ADC 1 external trigger regular conversion remapping
+#define AFIO_MAPR_ADC1_ETRGINJ_REMAP  (uint32_t)(1<<17)   // ADC 1 External trigger injected conversion remapping
+#define AFIO_MAPR_PD01_REMAP          (uint32_t)(1<<15)   // Port D0/Port D1 mapping on OSC_IN/OSC_OUT
+#define AFIO_MAPR_CAN_REMAP           (uint32_t)(3<<13)   // CAN alternate function remapping
+#define AFIO_MAPR_TIM4_REMAP          (uint32_t)(1<<12)   // TIM4 remapping
+#define AFIO_MAPR_TIM3_REMAP          (uint32_t)(3<<10)   // TIM3 remapping
+#define AFIO_MAPR_TIM2_REMAP          (uint32_t)(3<<8)    // TIM2 remapping
+#define AFIO_MAPR_TIM1_REMAP          (uint32_t)(3<<6)    // TIM1 remapping
+#define AFIO_MAPR_USART3_REMAP        (uint32_t)(3<<4)    // USART3 remapping
+#define AFIO_MAPR_USART2_REMAP        (uint32_t)(1<<3)    // USART2 remapping
+#define AFIO_MAPR_USART1_REMAP        (uint32_t)(1<<2)    // USART1 remapping
+#define AFIO_MAPR_I2C1_REMAP          (uint32_t)(1<<1)    // I2C1 remapping
+#define AFIO_MAPR_SPI1_REMAP          (uint32_t)(1<<0)    // SPI1 remapping
+
+enum {
+  AFIO_MAPR_SWJ_CFG_FULL_SWJ = 0,                     // Full SWJ (JTAG-DP + SW-DP): Reset State
+  AFIO_MAPR_SWJ_CFG_FULL_SWJ_without_NRST = (1<<24),  // Full SWJ (JTAG-DP + SW-DP) but without NJTRST
+  AFIO_MAPR_SWJ_CFG_SW_DP = (2<<24),                  // JTAG-DP Disabled and SW-DP Enabled
+  AFIO_MAPR_SWJ_CFG_Disabled = (4<<24)                // JTAG-DP Disabled and SW-DP Disabled
+};
+enum {
+  AFIO_MAPR_ADC2_ETRGREG_REMAP_EXTI11 = 0,
+  AFIO_MAPR_ADC2_ETRGREG_REMAP_TIM8_TRGO = AFIO_MAPR_ADC2_ETRGREG_REMAP,
+};
+enum {
+  AFIO_MAPR_ADC2_ETRGINJ_REMAP_EXTI15 = 0,
+  AFIO_MAPR_ADC2_ETRGINJ_REMAP_TIM8_Channel4 = AFIO_MAPR_ADC2_ETRGINJ_REMAP,
+};
+enum {
+  AFIO_MAPR_ADC1_ETRGREG_REMAP_EXTI11 = 0,
+  AFIO_MAPR_ADC1_ETRGREG_REMAP_TIM8_TRGO = AFIO_MAPR_ADC1_ETRGREG_REMAP,
+};
+enum {
+  AFIO_MAPR_ADC1_ETRGINJ_REMAP_EXTI15 = 0,
+  AFIO_MAPR_ADC1_ETRGINJ_REMAP_TIM8_Channel4 = AFIO_MAPR_ADC1_ETRGINJ_REMAP,
+};
+enum {
+  AFIO_MAPR_PD01_REMAP_PD0_PD1 = 0,
+  AFIO_MAPR_PD01_REMAP_OSCIN_OSCOUT = AFIO_MAPR_PD01_REMAP,
+};
+enum {
+  AFIO_MAPR_CAN_REMAP_PA11_PA12 = 0,
+  AFIO_MAPR_CAN_REMAP_PB8_PB9 = (2 << 13),
+  AFIO_MAPR_CAN_REMAP_PD0_PD1 = (3<<13),
+};
+enum {
+  AFIO_MAPR_TIM4_REMAP_PB6_PB7_PB8_PB9 = 0,
+  AFIO_MAPR_TIM4_REMAP_PD12_PD13_PD14_PD15 = AFIO_MAPR_TIM4_REMAP,
+};
+enum {
+  AFIO_MAPR_TIM3_REMAP_PA6_PA7_PB0_PB1 = 0,
+  AFIO_MAPR_TIM3_REMAP_PB4_PB5_PB0_PB1 = (2<<10),
+  AFIO_MAPR_TIM3_REMAP_PC6_PC7_PC8_PC9 = (3<<10),
+};
+enum {
+  AFIO_MAPR_TIM2_REMAP_PA0_PA1_PA2_PA3 = 0,
+  AFIO_MAPR_TIM2_REMAP_PA15_PB3_PA2_PA3 = (1<<8),
+  AFIO_MAPR_TIM2_REMAP_PA0_PA1_PB10_PB11 = (2<<8),
+  AFIO_MAPR_TIM2_REMAP_PA15_PB3_PB10_PB11 = (3<<8),
+};
+enum {
+  AFIO_MAPR_TIM1_REMAP_PA12_PA8_PA9_PA10_PA11_PB12_PB13_PB14_PB15 = 0,
+  AFIO_MAPR_TIM1_REMAP_PA12_PA8_PA9_PA10_PA11_PA6_PA7_PB0_PB1 = (1<<6),
+  AFIO_MAPR_TIM1_REMAP_PE7_PE9_PE11_PE13_PE14_PE15_PE8_PE10_PE12 = (3<<6),
+};
+enum {
+  AFIO_MAPR_USART3_REMAP_PB10_PB11_PB12_PB13_PB14 = 0,
+  AFIO_MAPR_USART3_REMAP_PC10_PC11_PC12_PB13_PB14 = (1<<4),
+  AFIO_MAPR_USART3_REMAP_PD8_PD9_PD11_PD12_PD13 = (3<<4),
+};
+enum {
+  AFIO_MAPR_USART2_REMAP_PA0_PA1_PA2_PA3_PA4 = 0,
+  AFIO_MAPR_USART2_REMAP_PD3_PD4_PD5_PD6_PD7 = AFIO_MAPR_USART2_REMAP,
+};
+enum {
+  AFIO_MAPR_USART1_REMAP_PA9_PA10 = 0,
+  AFIO_MAPR_USART1_REMAP_PB6_PB7 = AFIO_MAPR_USART1_REMAP,
+};
+enum {
+  AFIO_MAPR_I2C1_REMAP_PB6_PB7 = 0,
+  AFIO_MAPR_I2C1_REMAP_PB8_PB9 = AFIO_MAPR_I2C1_REMAP,
+};
+enum {
+  AFIO_MAPR_SPI1_REMAP_PA4_PA5_PA6_PA7 = 0,
+  AFIO_MAPR_SPI1_REMAP_PA15_PB3_PB4_PB5 = AFIO_MAPR_SPI1_REMAP
+};
+
 // External interrupt configuration register x (AFIO_EXTICRx)
+#define AFIO_EXTICRx(n)       (uint32_t)(0xFU << (n & 0xF))
+#define AFIO_EXTICRx_PA(n)    (uint32_t)(0x0U << (n & 0xF))
+#define AFIO_EXTICRx_PB(n)    (uint32_t)(0x1U << (n & 0xF))
+#define AFIO_EXTICRx_PC(n)    (uint32_t)(0x2U << (n & 0xF))
+#define AFIO_EXTICRx_PD(n)    (uint32_t)(0x3U << (n & 0xF))
+#define AFIO_EXTICRx_PE(n)    (uint32_t)(0x4U << (n & 0xF))
+#define AFIO_EXTICRx_PF(n)    (uint32_t)(0x5U << (n & 0xF))
+#define AFIO_EXTICRx_PG(n)    (uint32_t)(0x6U << (n & 0xF))
+
 // AF remap and debug I/O configuration register2 (AFIO_MAPR2)
+// INFO: MAPR2 Not used for STM32F103C8
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
@@ -665,6 +765,7 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define GPIOC             ((GPIO_TypeDef *) GPIOC_BASE)
 #define GPIOD             ((GPIO_TypeDef *) GPIOD_BASE)
 #define GPIOE             ((GPIO_TypeDef *) GPIOE_BASE)
+#define AFIO              ((AFIO_TypeDef *) AFIO_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
