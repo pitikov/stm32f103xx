@@ -641,6 +641,9 @@ enum {
 #define AFIO_EXTICRx_PF(n)    (uint32_t)(0x5U << (n & 0xF))
 #define AFIO_EXTICRx_PG(n)    (uint32_t)(0x6U << (n & 0xF))
 
+// AF remap and debug I/O configuration register2 (AFIO_MAPR2)
+// INFO: MAPR2 Not used for STM32F103C8
+
 /*---------------------------------------------------------------------------
 CRC calculation unit
 ----------------------------------------------------------------------------*/
@@ -659,9 +662,42 @@ typedef struct {
 // Control register (CRC_CR)
 #define CRC_CR_RESET    (uint32_t)(0x00000001UL)  // RESET bit
 
+/*---------------------------------------------------------------------------
+External interrupt/event controller (EXTI)----------------------------------------------------------------------------*/
+typedef struct 
+{
+  __IOM uint32_t  IMR;    // Interrupt mask register (EXTI_IMR)
+  __IOM uint32_t  EMR;    // Event mask register (EXTI_IMR)
+  __IOM uint32_t  RSTR;   // Rising trigger selection register (EXTI_RTSR)
+  __IOM uint32_t  FSTR;   // Falling trigger selection register (EXTI_FTSR)
+  __IOM uint32_t  SWIER;  // Software interrupt event register (EXTI_SWIER)
+  __IOM uint32_t  PR;     // Pending register (EXTI_PR)
+} EXTI_TypeDef;
 
-// AF remap and debug I/O configuration register2 (AFIO_MAPR2)
-// INFO: MAPR2 Not used for STM32F103C8
+// Interrupt mask register (EXTI_IMR)
+#define EXTI_IMR_MR_Msk     (uint32_t)(0x000FFFFFUL)    // Full Interrupt Mask 
+#define EXTI_IMR_MR(n)      (uint32_t)(1<<n)            // Interrupt Mask on line n
+
+// Event mask register (EXTI_IMR)
+#define EXTI_EMR_MR_Msk     (uint32_t)(0x000FFFFFUL)    // Full Event Mask
+#define EXTI_EMR_MR(n)      (uint32_t)(1<<n)            // Event Mask on line n
+
+// Rising trigger selection register (EXTI_RTSR)
+#define EXTI_RSTR_TR_Msk    (uint32_t)(0x000FFFFFUL)    // 
+#define EXTI_RSTR_TR(n)     (uint32_t)(1<<n)            // Rising trigger event configuration bit of line n
+
+// Falling trigger selection register (EXTI_FTSR)
+#define EXTI_FSTR_TR_Msk    (uint32_t)(0x000FFFFFUL)    // 
+#define EXTI_FSTR_TR(n)     (uint32_t)(1<<n)            // Falling trigger event configuration bit of line n
+
+// Software interrupt event register (EXTI_SWIER)
+#define EXTI_SWIER_SW_Msk   (uint32_t)(0x000FFFFFUL)    // 
+#define EXTI_SWIER_SW(n)    (uint32_t)(1<<n)            // Software interrupt on line n
+
+// Pending register (EXTI_PR)
+#define EXTI_PR_PR_Msk      (uint32_t)(0x000FFFFFUL)    // Pending bits
+#define EXTI_PR_PR(n)       (uint32_t)(1<<n)            // Pending bit on line n
+
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
@@ -786,6 +822,7 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define GPIOE             ((GPIO_TypeDef *) GPIOE_BASE)
 #define AFIO              ((AFIO_TypeDef *) AFIO_BASE)
 #define CRC               ((CRC_TypeDef *)) CRC_BASE)
+#define EXTI              ((EXTI_TypeDef *) EXTI_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
