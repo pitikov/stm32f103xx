@@ -663,7 +663,8 @@ typedef struct {
 #define CRC_CR_RESET    (uint32_t)(0x00000001UL)  // RESET bit
 
 /*---------------------------------------------------------------------------
-External interrupt/event controller (EXTI)----------------------------------------------------------------------------*/
+External interrupt/event controller (EXTI)
+----------------------------------------------------------------------------*/
 typedef struct 
 {
   __IOM uint32_t  IMR;    // Interrupt mask register (EXTI_IMR)
