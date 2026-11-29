@@ -932,6 +932,7 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define CRC               ((CRC_TypeDef *))   CRC_BASE)
 #define EXTI              ((EXTI_TypeDef *)   EXTI_BASE)
 #define PWR               ((PWR_TypeDef *)    PWR_BASE)
+#define BKP               ((BKP_TypeDef *)    BKP_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
