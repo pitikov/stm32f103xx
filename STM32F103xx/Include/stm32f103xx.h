@@ -806,6 +806,34 @@ typedef struct {
 #define BKP_CSR_CTI     (uint16_t)(1<<1)  // Clear tamper interrupt
 #define BKP_CSR_CTE     (uint16_t)(1<<0)  // Clear tamper event
 
+/*---------------------------------------------------------------------------
+Window watchdog (WWDG)
+----------------------------------------------------------------------------*/
+typedef struct {
+  __IOM uint32_t  CR;   // Control register (WWDG_CR)
+  __IOM uint32_t  CFR;  // Configuration register (WWDG_CFR)
+  __IOM uint32_t  SR;   // Status register (WWDG_SR)
+} WWDG_TypeDef;
+
+// Control register (WWDG_CR)
+#define WWDG_CR_WDGA    (uint32_t)(1<<7)  // Activation bit 
+#define WWDG_CR_T       (uint32_t)(0x7FU) // 7-bit counter (MSB to LSB)
+
+// Configuration register (WWDG_CFR)
+#define WWDG_CFR_EWI    (uint32_t)(1<<9)  // Early wakeup interrupt
+#define WWDG_CFR_WDGTB  (uint32_t)(3<<7)  // Timer base
+#define WWDG_CFR_W      (uint32_t)(0x7FU) // 7-bit window value
+
+enum {
+  WWDG_CFR_WDGTB_CK_1 = 0,  // CK Counter Clock (PCLK1 div 4096) div 1
+  WWDG_CFR_WDGTB_CK_2 = 1,  // CK Counter Clock (PCLK1 div 4096) div 2
+  WWDG_CFR_WDGTB_CK_4 = 2,  // CK Counter Clock (PCLK1 div 4096) div 4
+  WWDG_CFR_WDGTB_CK_8 = 3,  // CK Counter Clock (PCLK1 div 4096) div 8
+};
+
+// Status register (WWDG_SR)
+#define WWDG_SR_EWIF    (uint32_t)(0x01UL)  // Early wakeup interrupt flag
+
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
@@ -933,6 +961,7 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define EXTI              ((EXTI_TypeDef *)   EXTI_BASE)
 #define PWR               ((PWR_TypeDef *)    PWR_BASE)
 #define BKP               ((BKP_TypeDef *)    BKP_BASE)
+#define WWDG              ((WWDG_TypeDef *)   WWDG_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
