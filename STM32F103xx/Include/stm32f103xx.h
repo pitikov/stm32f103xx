@@ -733,6 +733,80 @@ enum {
 #define PWR_CSR_SBF     (uint32_t)(1<<1)    // Standby flag
 #define PWR_CSR_WUF     (uint32_t)(1<<0)    // Wakeup flag
 
+/*---------------------------------------------------------------------------
+Backup registers (BKP)
+----------------------------------------------------------------------------*/
+typedef struct {
+  __OM  uint32_t  _reserv1;
+  __IOM uint32_t  DR1;
+  __IOM uint32_t  DR2;
+  __IOM uint32_t  DR3;
+  __IOM uint32_t  DR4;
+  __IOM uint32_t  DR5;
+  __IOM uint32_t  DR6;
+  __IOM uint32_t  DR7;
+  __IOM uint32_t  DR8;
+  __IOM uint32_t  DR9;
+  __IOM uint32_t  DR10;
+  __IOM uint32_t  RTCCR;
+  __IOM uint32_t  CR;
+  __IOM uint32_t  CSR;
+  __OM  uint64_t  _reserv2;
+  __IOM uint32_t  DR11;
+  __IOM uint32_t  DR12;
+  __IOM uint32_t  DR13;
+  __IOM uint32_t  DR14;
+  __IOM uint32_t  DR15;
+  __IOM uint32_t  DR16;
+  __IOM uint32_t  DR17;
+  __IOM uint32_t  DR18;
+  __IOM uint32_t  DR19;
+  __IOM uint32_t  DR20;
+  __IOM uint32_t  DR21;
+  __IOM uint32_t  DR22;
+  __IOM uint32_t  DR23;
+  __IOM uint32_t  DR24;
+  __IOM uint32_t  DR25;
+  __IOM uint32_t  DR26;
+  __IOM uint32_t  DR27;
+  __IOM uint32_t  DR28;
+  __IOM uint32_t  DR29;
+  __IOM uint32_t  DR30;
+  __IOM uint32_t  DR31;
+  __IOM uint32_t  DR32;
+  __IOM uint32_t  DR33;
+  __IOM uint32_t  DR34;
+  __IOM uint32_t  DR35;
+  __IOM uint32_t  DR36;
+  __IOM uint32_t  DR37;
+  __IOM uint32_t  DR38;
+  __IOM uint32_t  DR39;
+  __IOM uint32_t  DR40;
+  __IOM uint32_t  DR41;
+  __IOM uint32_t  DR42;
+} BKP_TypeDef;
+
+// Backup data register x (BKP_DRx) (x = 1 ..42)
+#define BKP_DRx_D     (uint16_t)(0xFFFFU)   // Backup data
+
+// RTC clock calibration register (BKP_RTCCR)
+#define BKP_RTCCT_ASOS  (uint16_t)(1<<9)  // Alarm or second output selection
+#define BKP_RTCCT_ASOE  (uint16_t)(1<<8)  // Alarm or second output enable
+#define BKP_RTCCT_CCO   (uint16_t)(1<<7)  // Calibration clock output
+#define BKP_RTCCT_CAL   (uint16_t)(0x7FU) // Calibration value
+
+// Backup control register (BKP_CR)
+#define BPK_CR_TPAL     (uint16_t)(1<<1)  // TAMPER pin active level
+#define BPK_CR_TPE      (uint16_t)(1<<0)  // TAMPER pin enable
+
+// Backup control/status register (BKP_CSR)
+#define BKP_CSR_TIF     (uint16_t)(1<<9)  // Tamper interrupt flag
+#define BKP_CSR_TEF     (uint16_t)(1<<8)  // Tamper event flag
+#define BKP_CSR_TPIE    (uint16_t)(1<<2)  // TAMPER pin interrupt enable
+#define BKP_CSR_CTI     (uint16_t)(1<<1)  // Clear tamper interrupt
+#define BKP_CSR_CTE     (uint16_t)(1<<0)  // Clear tamper event
+
+
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
          following is an example for a timer */
