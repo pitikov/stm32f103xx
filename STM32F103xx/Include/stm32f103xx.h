@@ -698,6 +698,39 @@ typedef struct
 #define EXTI_PR_PR_Msk      (uint32_t)(0x000FFFFFUL)    // Pending bits
 #define EXTI_PR_PR(n)       (uint32_t)(1<<n)            // Pending bit on line n
 
+/*---------------------------------------------------------------------------
+Power control (PWR)
+----------------------------------------------------------------------------*/
+typedef struct {
+  __IOM uint32_t  CR;   // Power control register (PWR_CR)
+  __IOM uint32_t  CSR;  // Power control/status register (PWR_CSR)
+} PWR_TypeDef;
+
+// Power control register (PWR_CR)
+#define PWR_CR_DBP    (uint32_t)(1<<8)    // Disable backup domain write protection.
+#define PWR_CR_PLS    (uint32_t)(7<<5)    // PVD level selection.
+#define PWR_CR_PVDE   (uint32_t)(1<<4)    // Power voltage detector enable.
+#define PWR_CR_CSBF   (uint32_t)(1<<3)    // Clear standby flag.
+#define PWR_CR_CWUF   (uint32_t)(1<<2)    // Clear wakeup flag.
+#define PWR_CR_PDDS   (uint32_t)(1<<1)    // Power down deepsleep.
+#define PWR_CR_LPDS   (uint32_t)(1<<0)    // Low-power deepsleep.
+
+enum {
+  PWR_CR_PLS_2v2 = 0,   // 2.2V
+  PWR_CR_PLS_2v3 = 1,   // 2.3V
+  PWR_CR_PLS_2v4 = 2,   // 2.4V
+  PWR_CR_PLS_2v5 = 3,   // 2.5V
+  PWR_CR_PLS_2v6 = 4,   // 2.6V
+  PWR_CR_PLS_2v7 = 5,   // 2.7V
+  PWR_CR_PLS_2v8 = 6,   // 2.8V
+  PWR_CR_PLS_2v9 = 7,   // 2.9V
+};
+
+// Power control/status register (PWR_CSR)
+#define PWR_CSR_EWUP    (uint32_t)(1<<8)    // Enable WKUP pin
+#define PWR_CSR_PVDO    (uint32_t)(1<<2)    // PVD output
+#define PWR_CSR_SBF     (uint32_t)(1<<1)    // Standby flag
+#define PWR_CSR_WUF     (uint32_t)(1<<0)    // Wakeup flag
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
@@ -813,16 +846,17 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 /* ============             Peripheral declaration              ============ */
 /* ========================================================================= */
 
-#define FLASH             ((FLASH_TypeDef *) FLASH_BASE)
-#define RCC               ((RCC_TypeDef *) RCC_BASE)
-#define GPIOA             ((GPIO_TypeDef *) GPIOA_BASE)
-#define GPIOB             ((GPIO_TypeDef *) GPIOB_BASE)
-#define GPIOC             ((GPIO_TypeDef *) GPIOC_BASE)
-#define GPIOD             ((GPIO_TypeDef *) GPIOD_BASE)
-#define GPIOE             ((GPIO_TypeDef *) GPIOE_BASE)
-#define AFIO              ((AFIO_TypeDef *) AFIO_BASE)
-#define CRC               ((CRC_TypeDef *)) CRC_BASE)
-#define EXTI              ((EXTI_TypeDef *) EXTI_BASE)
+#define FLASH             ((FLASH_TypeDef *)  FLASH_BASE)
+#define RCC               ((RCC_TypeDef *)    RCC_BASE)
+#define GPIOA             ((GPIO_TypeDef *)   GPIOA_BASE)
+#define GPIOB             ((GPIO_TypeDef *)   GPIOB_BASE)
+#define GPIOC             ((GPIO_TypeDef *)   GPIOC_BASE)
+#define GPIOD             ((GPIO_TypeDef *)   GPIOD_BASE)
+#define GPIOE             ((GPIO_TypeDef *)   GPIOE_BASE)
+#define AFIO              ((AFIO_TypeDef *)   AFIO_BASE)
+#define CRC               ((CRC_TypeDef *))   CRC_BASE)
+#define EXTI              ((EXTI_TypeDef *)   EXTI_BASE)
+#define PWR               ((PWR_TypeDef *)    PWR_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
