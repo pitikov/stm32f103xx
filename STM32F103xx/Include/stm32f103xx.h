@@ -868,6 +868,51 @@ enum {
 #define IWDG_SR_RVU     (uint32_t)(2U)          // Watchdog counter reload value update
 #define IWDG_SR_PVU     (uint32_t)(1U)          // Watchdog prescaler value update
 
+/*---------------------------------------------------------------------------
+Real-time clock (RTC)
+----------------------------------------------------------------------------*/
+typedef struct
+{
+  __IOM uint32_t  CRH;      // RTC control register high (RTC_CRH)
+  __IOM uint32_t  CRL;      // RTC control register low (RTC_CRL)
+  __OM  uint32_t  PRLH;     // RTC prescaler load register high (RTC_PRLH)
+  __OM  uint32_t  PRLL;     // RTC prescaler load register low (RTC_PRLL)
+  __IM  uint32_t  DIVH;     // RTC prescaler divider register high (RTC_DIVH)
+  __IM  uint32_t  DIVL;     // RTC prescaler divider register low (RTC_DIVL)
+  __IOM uint32_t  CNTH;     // RTC counter register high (RTC_CNTH)
+  __IOM uint32_t  CNTL;     // RTC counter register low (RTC_CNTL)
+} RTC_TypeDef;
+
+// RTC control register high (RTC_CRH)
+#define RTC_CRH_OWIE      (uint16_t)(0x4U)  // Overflow interrupt enable
+#define RTC_CRH_ALRIE     (uint16_t)(0x2U)  // Alarm interrupt enable
+#define RTC_CRH_SECIE     (uint16_t)(0x1U)  // Second interrupt enable
+
+// RTC control register low (RTC_CRL)
+#define RCT_CRL_RTOFF     (uint16_t)(1<<5)  // RTC operation OFF
+#define RTC_CRL_CNF       (uint16_t)(1<<4)  // Configuration flag
+#define RTC_CRL_RSF       (uint16_t)(1<<3)  // Registers synchronized flag
+#define RTC_CRL_OWF       (uint16_t)(1<<2)  // Overflow flag
+#define RTC_CRL_ALRF      (uint16_t)(1<<1)  // Alarm flag
+#define RTC_CRL_SECF      (uint16_t)(1<<0)  // Second flag
+
+// RTC prescaler load register high (RTC_PRLH)
+#define RTC_PRLH_RPL      (uint16_t)(0x000FU) // RTC prescaler reload value high
+
+// RTC prescaler load register low (RTC_PRLL)
+#define RTC_PRLL_RPL      (uint16_t)(0xFFFFU) // RTC prescaler reload value low
+
+// RTC prescaler divider register high (RTC_DIVH)
+#define RTC_DIVH_RTC_DIV  (uint16_t)(0x000FU) // RTC clock divider high
+
+// RTC prescaler divider register low (RTC_DIVL)
+#define RTC_DIVL_RTC_DIV  (uint16_t)(0xFFFFU) // RTC clock divider low
+
+// RTC counter register high (RTC_CNTH)
+#define RCT_CNTH_RTC_CNT  (uint16_t)(0xFFFFU)
+
+// RTC counter register low (RTC_CNTL)
+#define RCT_CNTL_RTC_CNT  (uint16_t)(0xFFFFU)
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
@@ -997,6 +1042,7 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define BKP               ((BKP_TypeDef *)    BKP_BASE)
 #define WWDG              ((WWDG_TypeDef *)   WWDG_BASE)
 #define IDWG              ((IDWG_TypeDef *)   IWDG_BASE)
+#define RTC               ((RTC_TypeDef *)    RTC_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
