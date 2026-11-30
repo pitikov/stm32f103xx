@@ -914,6 +914,75 @@ typedef struct
 // RTC counter register low (RTC_CNTL)
 #define RCT_CNTL_RTC_CNT  (uint16_t)(0xFFFFU)
 
+/*---------------------------------------------------------------------------
+Direct memory access controller (DMA)
+----------------------------------------------------------------------------*/
+typedef struct {
+  __IM  uint32_t  ISR;    // DMA interrupt status register (DMA_ISR)
+  __OM  uint32_t  IFCR;   // DMA interrupt flag clear register (DMA_IFCR)
+  struct {
+    __IOM uint32_t  CR;   // DMA channel x configuration register (DMA_CCRx) (x = 1..7, where x = channel number)
+    __IOM uint32_t  NDTR; // DMA channel x configuration register (DMA_CCRx) (x = 1..7, where x = channel number)
+    __IOM uint32_t  PAR;  // DMA channel x peripheral address register (DMA_CPARx) (x = 1..7, where x = channel number)
+    __IOM uint32_t  MAR;  // DMA channel x memory address register (DMA_CMARx) (x = 1..7, where x = channel number)
+    __IOM uint32_t  _reserv;
+  } Channel[7];
+
+} DMA_TypeDef;
+
+// DMA interrupt status register (DMA_ISR)
+#define DMA_ISR_CHn(x)    (uint32_t)(0xf << (x * 4))  // Cahnnel all flagf mask
+#define DMA_ISR_TEIF(x)   (uint32_t)(0x8 << (x * 4))  // Channel x transfer error flag (x = 1 ..7)
+#define DMA_ISR_HTIF(x)   (uint32_t)(0x4 << (x * 4))  // Channel x half transfer flag (x = 1 ..7)
+#define DMA_ISR_TCIF(x)   (uint32_t)(0x2 << (x * 4))  // Channel x transfer complete flag (x = 1 ..7)
+#define DMA_ISR_GIF(x)    (uint32_t)(0x1 << (x * 4))  // Channel x global interrupt flag (x = 1 ..7)
+
+// DMA interrupt flag clear register (DMA_IFCR)
+#define DMA_IFCR_CTEIF(x) (uint32_t)(0x8<<(x * 4))
+#define DMA_IFCR_CHTIF(x) (uint32_t)(0x4<<(x * 4))
+#define DMA_IRCR_CTCIF(x) (uint32_t)(0x2<<(x * 4))  
+#define DMA_IRCR_CGIG(x)  (uint32_t)(0x1<<(x * 4))
+
+#define DMA_CR_MEM2MEM    (1<<14)   // Memory to memory mode
+#define DMA_CR_PL         (3<<12)   // Channel priority level
+#define DMA_CR_MSIZE      (3<<10)   // Memory size
+#define DMA_CR_PSIZE      (3<<8)    // Peripheral size
+#define DMA_CR_MINC       (1<<7)    // Memory increment mode
+#define DMA_CR_PINC       (1<<6)    // Peripheral increment mode
+#define DMA_CR_CIRC       (1<<5)    // Circular mode
+#define DMA_CR_DIR        (1<<4)    // Data transfer direction
+#define DMA_CR_TEIE       (1<<3)    // Transfer error interrupt enable
+#define DMA_CR_HTIE       (1<<2)    // Half-Transfer interrupt enable
+#define DMA_CR_TCIE       (1<<1)    // Transfer complite interrupt enable
+#define DMA_CR_EN         (1<<0)    // Channel enable
+
+enum {
+  DMA_CR_PL_Low = 0,
+  DMA_CR_PL_Medium = 1 << 12,
+  DMA_CR_PL_High = 2 << 12,
+  DMA_CR_PL_VeryHigh = 3 << 12,
+};
+enum {
+  DMA_CR_MSIZE_8 = 0,
+  DMA_CR_MSIZE_16 = 1<<10,
+  DMA_CR_MSIZE_32 = 2<<10,
+};
+enum {
+  DMA_CR_PSIZE_8 = 0,
+  DMA_CR_PSIZE_16 = 1<<8,
+  DMA_CR_PSIZE_32 = 2<<8,
+};
+enum {
+  DMA_CR_DIR_Per2Mem = 0,
+  DMA_CR_DIR_Mem2Per = DMA_CR_DIR,
+};
+
+#define DMA_CNDTR_NDT     (uint32_t)(0xFFFFUL)    // Number of data to transfer
+
+#define DMA_PAR           UINT32_MAX
+#define DMA_MAR           UINT32_MAX
+
+
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
          following is an example for a timer */
@@ -1036,13 +1105,14 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define GPIOD             ((GPIO_TypeDef *)   GPIOD_BASE)
 #define GPIOE             ((GPIO_TypeDef *)   GPIOE_BASE)
 #define AFIO              ((AFIO_TypeDef *)   AFIO_BASE)
-#define CRC               ((CRC_TypeDef *))   CRC_BASE)
+#define CRC               ((CRC_TypeDef *)    CRC_BASE)
 #define EXTI              ((EXTI_TypeDef *)   EXTI_BASE)
 #define PWR               ((PWR_TypeDef *)    PWR_BASE)
 #define BKP               ((BKP_TypeDef *)    BKP_BASE)
 #define WWDG              ((WWDG_TypeDef *)   WWDG_BASE)
 #define IDWG              ((IDWG_TypeDef *)   IWDG_BASE)
 #define RTC               ((RTC_TypeDef *)    RTC_BASE)
+#define DMA               ((DMA_TypeDef *)    DMA_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
