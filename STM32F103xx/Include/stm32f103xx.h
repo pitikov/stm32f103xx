@@ -834,6 +834,40 @@ enum {
 // Status register (WWDG_SR)
 #define WWDG_SR_EWIF    (uint32_t)(0x01UL)  // Early wakeup interrupt flag
 
+/*---------------------------------------------------------------------------
+Independent watchdog (IWDG)
+----------------------------------------------------------------------------*/
+typedef struct
+{
+  __OM  uint32_t  KR;       // Key register (IWDG_KR)
+  __IOM uint32_t  PR;       // Prescaler register (IWDG_PR)
+  __IOM uint32_t  RLR;      // Reload register (IWDG_RLR)
+  __IOM uint32_t  SR;       // Status register (IWDG_SR)
+} IDWG_TypeDef;
+
+// Key register (IWDG_KR)
+#define IDWG_KR_KEY         (uint32_t)(0xFFFFU)       // Key value (write only, read 0000h)
+
+// Prescaler register (IWDG_PR)
+#define IDWG_PR_PR          (uint32_t)(0x7U)          // Prescaler divider
+enum {
+  IDWG_PR_PR_4 = 0,     // divider /4
+  IDWG_PR_PR_8 = 1,     // divider /8
+  IDWG_PR_PR_16 = 2,    // divider /16
+  IDWG_PR_PR_32 = 3,    // divider /32
+  IDWG_PR_PR_64 = 4,    // divider /64
+  IDWG_PR_PR_128 = 5,   // divider /128
+  IDWG_PR_PR_256 = 6,   // divider /256
+  IDWG_PR_PR_256_ = 7,  // divider /256
+};
+
+// Reload register (IWDG_RLR)
+#define IWDG_RLR_RL     (uint32_t)(0x0FFFU)     // Watchdog counter reload value
+
+// Status register (IWDG_SR)
+#define IWDG_SR_RVU     (uint32_t)(2U)          // Watchdog counter reload value update
+#define IWDG_SR_PVU     (uint32_t)(1U)          // Watchdog prescaler value update
+
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
@@ -962,6 +996,7 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define PWR               ((PWR_TypeDef *)    PWR_BASE)
 #define BKP               ((BKP_TypeDef *)    BKP_BASE)
 #define WWDG              ((WWDG_TypeDef *)   WWDG_BASE)
+#define IDWG              ((IDWG_TypeDef *)   IWDG_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
