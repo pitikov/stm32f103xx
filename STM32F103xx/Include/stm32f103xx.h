@@ -997,6 +997,100 @@ typedef struct
   __IM  uint32_t  U_ID95_64;    // 95:64 Unique ID bits.
 } UDEV_ID_TypeDef;
 
+/*---------------------------------------------------------------------------
+Analog-to-digital converter (ADC)
+-----------------------------------------------------------------------------*/
+typedef struct
+{
+  __IOM uint32_t  SR;         // ADC status register (ADC_SR)
+  __IOM uint32_t  CR1;        // ADC control register 1 (ADC_CR1)
+  __IOM uint32_t  CR2;        // ADC control register 2 (ADC_CR2)
+  __IOM uint32_t  SMPR1;      // ADC sample time register 1 (ADC_SMPR1)
+  __IOM uint32_t  SMPR2;      // ADC sample time register 2 (ADC_SMPR2)
+  __IOM uint32_t  JOFR1;      // ADC injected channel data offset register 1 (ADC_JOFR1) 
+  __IOM uint32_t  JOFR2;      // ADC injected channel data offset register 2 (ADC_JOFR2) 
+  __IOM uint32_t  JOFR3;      // ADC injected channel data offset register 3 (ADC_JOFR3) 
+  __IOM uint32_t  JOFR4;      // ADC injected channel data offset register 4 (ADC_JOFR4) 
+  __IOM uint32_t  HTR;        // ADC watchdog high threshold register (ADC_HTR)
+  __IOM uint32_t  LTR;        // ADC watchdog low threshold register (ADC_LTR)
+  __IOM uint32_t  SQR1;       // ADC regular sequence register 1 (ADC_SQR1)
+  __IOM uint32_t  SQR2;       // ADC regular sequence register 2 (ADC_SQR2)
+  __IOM uint32_t  SQR3;       // ADC regular sequence register 3 (ADC_SQR3)
+  __IOM uint32_t  JSQR;       // ADC injected sequence register (ADC_JSQR)
+  __IM  uint32_t  JDR1;       // ADC injected data register 1 (ADC_JDR1)
+  __IM  uint32_t  JDR2;       // ADC injected data register 2 (ADC_JDR2)
+  __IM  uint32_t  JDR3;       // ADC injected data register 3 (ADC_JDR3)
+  __IM  uint32_t  JDR4;       // ADC injected data register 4 (ADC_JDR4)
+  __IM  uint32_t  DR;         // ADC regular data register (ADC_DR)
+
+} ADC_TypeDef;
+
+// ADC status register (ADC_SR)
+#define ADC_SR_STRT           (uint32_t)(0x10UL)    // Regular channel Start flag
+#define ADC_SR_JSTRT          (uint32_t)(0x08UL)    // Injected channel Start flag
+#define ADC_SR_JEOC           (uint32_t)(0x04UL)    // Injected channel end of conversion
+#define ADC_SR_EOC            (uint32_t)(0x02UL)    // End of conversion
+#define ADC_SR_AWD            (uint32_t)(0x01UL)    // Analog watchdog flag
+
+// ADC control register 1 (ADC_CR1)
+#define ADC_CR1_AWDEN         (uint32_t)(0x00800000UL)  // Analog watchdog enable on regular channels
+#define ADC_CR1_JAWDEN        (uint32_t)(0x00400000UL)  // Analog watchdog enable on injected channels
+#define ADC_CR1_DUALMOD       (uint32_t)(0x000F0000UL)  // Dual mode selection
+#define ADC_CR1_DISCNUM       (uint32_t)(0x0000E000UL)  // Discontinuous mode channel count
+#define ADC_CR1_JDISCEN       (uint32_t)(0x00001000UL)  // Discontinuous mode on injected channels
+#define ADC_CR1_DISCEN        (uint32_t)(0x00000800UL)  // Discontinuous mode on regular channels
+#define ADC_CR1_JAUTO         (uint32_t)(0x00000400UL)  // Automatic Injected Group conversion
+#define ADC_CR1_AWDSGL        (uint32_t)(0x00000200UL)  // Enable the watchdog on a single channel in scan mode
+#define ADC_CR1_SCAN          (uint32_t)(0x00000100UL)  // Scan mode
+#define ADC_CR1_JEOCIE        (uint32_t)(0x00000080UL)  // Interrupt enable for injected channels
+#define ADC_CR1_AWDIE         (uint32_t)(0x00000040UL)  // Analog watchdog interrupt enable
+#define ADC_CR1_EOCIE         (uint32_t)(0x00000020UL)  // Interrupt enable for EOC
+#define ADC_CR1_AWDCH         (uint32_t)(0x0000001FUL)  // Analog watchdog channel select bits
+
+enum {
+  ADC_CR1_DUALMOD_INDEPENDENT = 0 << 16,                // Independent mode.
+  ADC_CR1_DUALMOD_REGULARSIM_INJECTEDSIM = 1 << 16,     // Combined regular simultaneous + injected simultaneous mode
+  ADC_CR1_DUALMOD_REGULARSIM_ALTERNATETRG = 2 << 16,    // Combined regular simultaneous + alternate trigger mode
+  ADC_CR1_DUALMOD_INJECTEDSIM_FASTINTERVALED = 3 << 16, // Combined injected simultaneous + fast interleaved mode
+  ADC_CR1_DUALMOD_INJECTEDSIM_SLOWINTERVALED = 4 << 16, // Combined injected simultaneous + slow Interleaved mode
+  ADC_CR1_DUALMOD_INJECTEDSIM = 5 << 16,                // Injected simultaneous mode only
+  ADC_CR1_DUALMOD_REGULARSIM = 6 << 16,                 // Regular simultaneous mode only
+  ADC_CR1_DUALMOD_FASTINTERVALED = 7 << 16,             // Fast interleaved mode only
+  ADC_CR1_DUALMOD_SLOWINTERVALED = 8 << 16,             // Slow interleaved mode only
+  ADC_CR1_DUALMOD_ALTERNATETRG = 9 << 16,               // Alternate trigger mode only
+};
+enum {
+  ADC_CR1_DISCNUM_1 = 0 << 13,   // 1 channel
+  ADC_CR1_DISCNUM_2 = 1 << 13,   // 2 channels
+  ADC_CR1_DISCNUM_3 = 2 << 13,   // 3 channels
+  ADC_CR1_DISCNUM_4 = 3 << 13,   // 4 channels
+  ADC_CR1_DISCNUM_5 = 4 << 13,   // 5 channels
+  ADC_CR1_DISCNUM_6 = 5 << 13,   // 6 channels
+  ADC_CR1_DISCNUM_7 = 6 << 13,   // 7 channels
+  ADC_CR1_DISCNUM_8 = 7 << 13,   // 8 channels
+};
+enum {
+  ADC_CR1_AWDCH_CHANNEL0,   // ADC analog Channel0
+  ADC_CR1_AWDCH_CHANNEL1,   // ADC analog Channel1
+  ADC_CR1_AWDCH_CHANNEL2,   // ADC analog Channel2
+  ADC_CR1_AWDCH_CHANNEL3,   // ADC analog Channel3
+  ADC_CR1_AWDCH_CHANNEL4,   // ADC analog Channel4
+  ADC_CR1_AWDCH_CHANNEL5,   // ADC analog Channel5
+  ADC_CR1_AWDCH_CHANNEL6,   // ADC analog Channel6
+  ADC_CR1_AWDCH_CHANNEL7,   // ADC analog Channel7
+  ADC_CR1_AWDCH_CHANNEL8,   // ADC analog Channel8
+  ADC_CR1_AWDCH_CHANNEL9,   // ADC analog Channel9
+  ADC_CR1_AWDCH_CHANNEL10,  // ADC analog Channel10
+  ADC_CR1_AWDCH_CHANNEL11,  // ADC analog Channel11
+  ADC_CR1_AWDCH_CHANNEL12,  // ADC analog Channel12
+  ADC_CR1_AWDCH_CHANNEL13,  // ADC analog Channel13
+  ADC_CR1_AWDCH_CHANNEL14,  // ADC analog Channel14
+  ADC_CR1_AWDCH_CHANNEL15,  // ADC analog Channel15
+  ADC_CR1_AWDCH_CHANNEL16,  // ADC analog Channel16 (Temperathure)
+  ADC_CR1_AWDCH_CHANNEL17,  // ADC analog Channel17 (VRef)
+};
+
+// 
 
 
 /* ToDo: add here your device specific peripheral access structure typedefs
@@ -1135,6 +1229,8 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define IDWG              ((IDWG_TypeDef *)   IWDG_BASE)
 #define RTC               ((RTC_TypeDef *)    RTC_BASE)
 #define DMA               ((DMA_TypeDef *)    DMA_BASE)
+#define ADC1              ((ADC_TypeDef *)    ADC1_BASE)
+#define ADC2              ((ADC_TypeDef *)    ADC2_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
