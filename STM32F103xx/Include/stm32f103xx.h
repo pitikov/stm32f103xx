@@ -982,6 +982,22 @@ enum {
 #define DMA_PAR           UINT32_MAX
 #define DMA_MAR           UINT32_MAX
 
+/*---------------------------------------------------------------------------
+Device electronic signature
+----------------------------------------------------------------------------*/
+typedef struct {
+  __IM  uint16_t  FLASH;  // Flash size register (memory size on KBytes)
+} MEMSIZE_TypeDef;
+
+typedef struct
+{ 
+  __IM  uint16_t  U_ID15_0;     // 15:0 unique ID bits
+  __IM  uint16_t  U_ID31_16;    // 31:16 unique ID bits
+  __IM  uint32_t  U_ID63_32;    // 63:32 unique ID bits
+  __IM  uint32_t  U_ID95_64;    // 95:64 Unique ID bits.
+} UDEV_ID_TypeDef;
+
+
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
@@ -1079,6 +1095,9 @@ enum {
 #define FLASH_BASE                                (0x40022000UL)                            /* FLASH base address */
 #define CRC_BASE                                  (0x40023000UL)                            /* CRC base address */
 
+#define MEMSIZE_BASE                              (0x1FFFF7E0UL)                            /* Memory size registers */
+#define UDEV_ID_BASE                              (0x1FFFF7E8UL)                            /* Unique device ID register (96 bits) */
+
 
 /*---------------------------------------------------------------------------
 Flash memory allocation for STM32F103xx medium density perfomance line devices
@@ -1096,6 +1115,9 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 /* ========================================================================= */
 /* ============             Peripheral declaration              ============ */
 /* ========================================================================= */
+
+#define MEMSIZE           ((MEMSIZE_TypeDef *)  MEMSIZE_BASE)
+#define UDEV_ID           ((UDEV_ID_TypeDef *)  UDEV_ID_BASE)
 
 #define FLASH             ((FLASH_TypeDef *)  FLASH_BASE)
 #define RCC               ((RCC_TypeDef *)    RCC_BASE)
