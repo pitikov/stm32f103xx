@@ -1160,7 +1160,6 @@ enum {
 #define ADC_SMPR2_SMP1        (uint32_t)(0x00000038UL)
 #define ADC_SMPR2_SMP0        (uint32_t)(0x00000007UL)
 
-
 #define ADC_SMPRx_SMP_1_5_CYCLES(n)      (uint32_t)(0 << ((n % 10) * 3))    // 1.5 cycles
 #define ADC_SMPRx_SMP_7_5_CYCLES(n)      (uint32_t)(1 << ((n % 10) * 3))    // 7.5 cycles
 #define ADC_SMPRx_SMP_13_5_CYCLES(n)     (uint32_t)(2 << ((n % 10) * 3))    // 13.5 cycles
@@ -1178,6 +1177,95 @@ enum {
 
 // ADC watchdog low threshold register (ADC_LTR)
 #define ADC_LTR_LT              (uint32_t)(0x00000FFFUL)    // Analog watchdog low threshold
+
+// ADC regular sequence register 1 (ADC_SQR1)
+#define ADC_SQR1_L              (uint32_t)(0x00F00000UL)    // Regular channel sequence length
+#define ADC_SQR1_SQ16           (uint32_t)(0x000F8000UL)    // 16th conversion in regular sequence
+#define ADC_SQR1_SQ15           (uint32_t)(0x00007C00UL)    // 15th conversion in regular sequence
+#define ADC_SQR1_SQ14           (uint32_t)(0x000003E0UL)    // 14th conversion in regular sequence
+#define ADC_SQR1_SQ13           (uint32_t)(0x0000001FUL)    // 13th conversion in regular sequence
+
+#define ADC_SQR1_SQ16_Offset    15
+#define ADC_SQR1_SQ15_Offset    10
+#define ADC_SQR1_SQ14_Offset    5
+#define ADC_SQR1_SQ13_Offset    0
+
+enum {
+  ADC_SQR1_L_1 = 0,     // 1 conversation
+  ADC_SQR1_L_2 = 1,     // 2 conversations
+  ADC_SQR1_L_3 = 2,     // 3 conversations
+  ADC_SQR1_L_4 = 3,     // 4 conversations
+  ADC_SQR1_L_5 = 4,     // 5 conversations
+  ADC_SQR1_L_6 = 5,     // 6 conversations
+  ADC_SQR1_L_7 = 6,     // 7 conversations
+  ADC_SQR1_L_8 = 7,     // 8 conversations
+  ADC_SQR1_L_9 = 8,     // 9 conversations
+  ADC_SQR1_L_10 = 9,    // 10 conversations
+  ADC_SQR1_L_11 = 10,   // 11 conversations
+  ADC_SQR1_L_12 = 11,   // 12 conversations
+  ADC_SQR1_L_13 = 12,   // 13 conversations
+  ADC_SQR1_L_14 = 13,   // 14 conversations
+  ADC_SQR1_L_15 = 14,   // 15 conversations
+  ADC_SQR1_L_16 = 15,   // 16 conversations
+};
+
+// ADC regular sequence register 2 (ADC_SQR2)
+
+#define ADC_SQR2_SQ12           (uint32_t)(0x3E000000UL)    // 12th conversion in regular sequence
+#define ADC_SQR2_SQ11           (uint32_t)(0x01F00000UL)    // 11th conversion in regular sequence
+#define ADC_SQR2_SQ10           (uint32_t)(0x000F8000UL)    // 10th conversion in regular sequence
+#define ADC_SQR2_SQ9            (uint32_t)(0x00007C00UL)    // 9th conversion in regular sequence
+#define ADC_SQR2_SQ8            (uint32_t)(0x000003E0UL)    // 8th conversion in regular sequence
+#define ADC_SQR2_SQ7            (uint32_t)(0x0000001FUL)    // 7th conversion in regular sequence
+
+#define ADC_SQR2_SQ12_Offset    20
+#define ADC_SQR2_SQ11_Offset    15
+#define ADC_SQR2_SQ10_Offset    10
+#define ADC_SQR2_SQ9_Offset     5
+#define ADC_SQR2_SQ8_Offset     0
+
+// ADC regular sequence register 3 (ADC_SQR3)
+
+#define ADC_SQR3_SQ6            (uint32_t)(0x3E000000UL)    // 6th conversion in regular sequence
+#define ADC_SQR3_SQ5            (uint32_t)(0x01F00000UL)    // 5th conversion in regular sequence
+#define ADC_SQR3_SQ4            (uint32_t)(0x000F8000UL)    // 4th conversion in regular sequence
+#define ADC_SQR3_SQ3            (uint32_t)(0x00007C00UL)    // 3th conversion in regular sequence
+#define ADC_SQR3_SQ2            (uint32_t)(0x000003E0UL)    // 2th conversion in regular sequence
+#define ADC_SQR3_SQ1            (uint32_t)(0x0000001FUL)    // 1th conversion in regular sequence
+
+#define ADC_SQR3_SQ5_Offset     20
+#define ADC_SQR3_SQ4_Offset     15
+#define ADC_SQR3_SQ3_Offset     10
+#define ADC_SQR3_SQ2_Offset     5
+#define ADC_SQR3_SQ1_Offset     0
+
+// ADC injected sequence register (ADC_JSQR)
+
+#define ADC_JSQR_L              (uint32_t)(0x00300000UL)    // Injected channel sequence length
+#define ADC_JSQR_SQ4            (uint32_t)(0x000F8000UL)    // 4th conversion in Injected sequence
+#define ADC_JSQR_SQ3            (uint32_t)(0x00007C00UL)    // 3th conversion in Injected sequence
+#define ADC_JSQR_SQ2            (uint32_t)(0x000003E0UL)    // 2th conversion in Injected sequence
+#define ADC_JSQR_SQ1            (uint32_t)(0x0000001FUL)    // 1th conversion in Injected sequence
+
+#define ADC_JSQR_SQ4_Offset     15
+#define ADC_JSQR_SQ3_Offset     10
+#define ADC_JSQR_SQ2_Offset     5
+#define ADC_JSQR_SQ1_Offset     0
+
+enum {
+  ADC_JSQR_L_1 = 0,     // 1 conversation
+  ADC_JSQR_L_2 = 1,     // 2 conversations
+  ADC_JSQR_L_3 = 2,     // 3 conversations
+  ADC_JSQR_L_4 = 3,     // 4 conversations
+};
+
+// ADC injected data register x (ADC_JDRx) (x= 1..4)
+#define ADC_JDRx_JDATA      (uint32_t)(0x0000FFFFUL)  // Injected data
+
+// ADC regular data register (ADC_DR)
+#define ADC_DR_ADC2DATA     (uint32_t)(0xFFFF0000UL)
+#define ADC_DR_DATA         (uint32_t)(0x0000FFFFUL)
+#define ADC_DR_ADC2DATA_Offset 16
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
