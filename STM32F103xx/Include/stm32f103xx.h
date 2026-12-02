@@ -1090,8 +1090,94 @@ enum {
   ADC_CR1_AWDCH_CHANNEL17,  // ADC analog Channel17 (VRef)
 };
 
-// 
+// ADC control register 2 (ADC_CR2)
+#define ADC_CR2_TSVREFE     (uint32_t)(0x00800000UL)  // Temperature sensor and VREFINT enable
+#define ADC_CR2_SWSTART     (uint32_t)(0x00400000UL)  // Start conversion of regular channels
+#define ADC_CR2_JSWSTART    (uint32_t)(0x00200000UL)  // Start conversion of injected channels
+#define ADC_CR2_EXTTRIG     (uint32_t)(0x00100000UL)  // External trigger conversion mode for regular channels
+#define ADC_CR2_EXTSEL      (uint32_t)(0x000E0000UL)  // External event select for regular group
+#define ADC_CR2_JEXTTRIG    (uint32_t)(0x00008000UL)  // External trigger conversion mode for injected channels
+#define ADC_CR2_JEXTSEL     (uint32_t)(0x00007000UL)  // External event select for injected group
+#define ADC_CR2_ALIGN       (uint32_t)(0x00000800UL)  // Data alignment
+#define ADC_CR2_DMA         (uint32_t)(0x00000100UL)  // Direct memory access mode
+#define ADC_CR2_RSTCAL      (uint32_t)(0x00000008UL)  // Reset calibration
+#define ADC_CR2_CAL         (uint32_t)(0x00000004UL)  // A/D Calibration
+#define ADC_CR2_CONT        (uint32_t)(0x00000002UL)  // Continuous conversion
+#define ADC_CR2_ADON        (uint32_t)(0x00000001UL)  // A/D converter ON / OFF
 
+enum {
+  ADC_CR2_EXTSEL_T1CC1    = 0<<17,  // Timer 1 CC1 event
+  ADC_CR2_EXTSEL_T1CC2    = 1<<17,  // Timer 1 CC2 event
+  ADC_CR2_EXTSEL_T1CC3    = 2<<17,  // Timer 1 CC3 event
+  ADC_CR2_EXTSEL_T2CC2    = 3<<17,  // Timer 2 CC2 event
+  ADC_CR2_EXTSEL_T3TRGO   = 4<<17,  // Timer 3 TRGO event
+  ADC_CR2_EXTSEL_T4CC4    = 5<<17,  // Timer 4 CC4 event
+  ADC_CR2_EXTSEL_EXTI11   = 6<<17,  // EXTI line 11 event
+  ADC_CR2_EXTSEL_SWSTART  = 7<<17,  // SWSTART
+};
+enum {
+  ADC_CR2_JEXTSEL_T1TRGO  = 0<<17,    // Timer 1 TRGO event
+  ADC_CR2_JEXTSEL_T1CC4   = 1<<17,    // Timer 1 CC4 event
+  ADC_CR2_JEXTSEL_T2TRGO  = 2<<17,    // Timer 2 TRGO event
+  ADC_CR2_JEXTSEL_T2CC1   = 3<<17,    // Timer 2 CC1 event
+  ADC_CR2_JEXTSEL_T3CC4   = 4<<17,    // Timer 3 CC4 event
+  ADC_CR2_JEXTSEL_T4TRGO  = 5<<17,    // Timer 4 TRGO event
+  ADC_CR2_JEXTSEL_EXTI15  = 6<<17,    // EXTI line 15 event
+  ADC_CR2_JEXTSEL_JSWSTART  = 7<<17,  // JSWSTART
+};
+enum {
+  ADC_CR2_ALIGN_RIGHT = 0,              // Right Alignment
+  ADC_CR2_ALIGN_LEFT  = ADC_CR2_ALIGN,  // Right Alignment
+};
+enum {
+  ADC_CR2_CAL_COMPLITED = 0,            // Calibration completed
+  ADC_CR2_CAL_ENABLE = ADC_CR2_CAL,     // Enable calibration 
+};
+enum {
+  ADC_CR2_CONT_SINGLE_MODE = 0,           // Single conversion mode
+  ADC_CR2_CONT_CONT_MODE = ADC_CR2_CONT,  // Continuous conversion mode
+};
+
+// ADC sample time register 1,2 (ADC_SMPR1, ADC_SMPR2)
+
+#define ADC_SMPR1_SMP17       (uint32_t)(0x00E00000UL)
+#define ADC_SMPR1_SMP16       (uint32_t)(0x001C0000UL)
+#define ADC_SMPR1_SMP15       (uint32_t)(0x00038000UL)
+#define ADC_SMPR1_SMP14       (uint32_t)(0x00007000UL)
+#define ADC_SMPR1_SMP13       (uint32_t)(0x00000E00UL)
+#define ADC_SMPR1_SMP12       (uint32_t)(0x000001C0UL)
+#define ADC_SMPR1_SMP11       (uint32_t)(0x00000038UL)
+#define ADC_SMPR1_SMP10       (uint32_t)(0x00000007UL)
+
+#define ADC_SMPR2_SMP9        (uint32_t)(0x38000000UL)
+#define ADC_SMPR2_SMP8        (uint32_t)(0x07000000UL)
+#define ADC_SMPR2_SMP7        (uint32_t)(0x00E00000UL)
+#define ADC_SMPR2_SMP6        (uint32_t)(0x001C0000UL)
+#define ADC_SMPR2_SMP5        (uint32_t)(0x00038000UL)
+#define ADC_SMPR2_SMP4        (uint32_t)(0x00007000UL)
+#define ADC_SMPR2_SMP3        (uint32_t)(0x00000E00UL)
+#define ADC_SMPR2_SMP2        (uint32_t)(0x000001C0UL)
+#define ADC_SMPR2_SMP1        (uint32_t)(0x00000038UL)
+#define ADC_SMPR2_SMP0        (uint32_t)(0x00000007UL)
+
+
+#define ADC_SMPRx_SMP_1_5_CYCLES(n)      (uint32_t)(0 << ((n % 10) * 3))    // 1.5 cycles
+#define ADC_SMPRx_SMP_7_5_CYCLES(n)      (uint32_t)(1 << ((n % 10) * 3))    // 7.5 cycles
+#define ADC_SMPRx_SMP_13_5_CYCLES(n)     (uint32_t)(2 << ((n % 10) * 3))    // 13.5 cycles
+#define ADC_SMPRx_SMP_28_5_CYCLES(n)     (uint32_t)(3 << ((n % 10) * 3))    // 28.5 cycles
+#define ADC_SMPRx_SMP_41_5_CYCLES(n)     (uint32_t)(4 << ((n % 10) * 3))    // 41.5 cycles
+#define ADC_SMPRx_SMP_55_5_CYCLES(n)     (uint32_t)(5 << ((n % 10) * 3))    // 55.5 cycles
+#define ADC_SMPRx_SMP_71_5_CYCLES(n)     (uint32_t)(6 << ((n % 10) * 3))    // 71.5 cycles
+#define ADC_SMPRx_SMP_239_5_CYCLES(n)    (uint32_t)(7 << ((n % 10) * 3))    // 239.5 cycles
+
+// ADC injected channel data offset register x (ADC_JOFRx) (x=1..4)
+#define ADC_JOFRx_JOFFSET       (uint32_t)(0x00000FFFUL)    // Data offset for injected channel x
+
+// ADC watchdog high threshold register (ADC_HTR)
+#define ADC_HTR_HT              (uint32_t)(0x00000FFFUL)    // Analog watchdog high threshold
+
+// ADC watchdog low threshold register (ADC_LTR)
+#define ADC_LTR_LT              (uint32_t)(0x00000FFFUL)    // Analog watchdog low threshold
 
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
