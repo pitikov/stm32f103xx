@@ -1384,41 +1384,83 @@ enum {
 
 #define USART_GTPR_PSC_SMARTCARD(n) (((uint)(n/2))&(0x1F))
 
-/* ToDo: add here your device specific peripheral access structure typedefs
-         including bit definitions for Pos/Msk macros
-         following is an example for a timer */
+/*---------------------------------------------------------------------------
+Inter-integrated circuit (I2C) interface
+-----------------------------------------------------------------------------*/
+typedef struct {
+    __IOM uint32_t  CR1;    // I2C Control register 1 (I2C_CR1)
+    __IOM uint32_t  CR2;    // I2C Control register 2 (I2C_CR2)
+    __IOM uint32_t  OAR1;   // I2C Own address register 1 (I2C_OAR1)
+    __IOM uint32_t  OAR2;   // I2C Own address register 2 (I2C_OAR2)
+    __IOM uint32_t  DR;     // I2C Data register (I2C_DR)
+    __IOM uint32_t  SR1;    // I2C Status register 1 (I2C_SR1)
+    __IOM uint32_t  SR2;    // I2C Status register 2 (I2C_SR2)
+    __IOM uint32_t  CCR;    // I2C Clock control register (I2C_CCR)
+    __IOM uint32_t  TRISE;  // I2C TRISE register (I2C_TRISE)
+} I2C_TypeDef;
 
-/* ========================================================================= */
-/* ============                       TMR                       ============ */
-/* ========================================================================= */
+// I2C Control register 1 (I2C_CR1)
 
-// typedef struct
-// {
-//   __IOM uint32_t  LOAD;                 /* Offset: 0x000 (R/W) Load Register */
-//   __IM  uint32_t  VALUE;                /* Offset: 0x004 (R/ ) Value Register */
-//   __IOM uint32_t  CONTROL;              /* Offset: 0x008 (R/W) Control Register */
-//   __OM  uint32_t  INTCLR;               /* Offset: 0x00C ( /W) Clear Interrupt Register */
-//   __IM  uint32_t  RIS;                  /* Offset: 0x010 (R/ ) Raw Interrupt Status Register */
-//   __IM  uint32_t  MIS;                  /* Offset: 0x014 (R/ ) Interrupt Status Register */
-//   __IOM uint32_t  BGLOAD;               /* Offset: 0x018 (R/W) Background Load Register */
-// } <DeviceAbbreviation>_TMR_TypeDef;
+#define I2C_CR1_SWRST       (uint32_t)(0x00008000UL)    // Software reset
+#define I2C_CR1_ALERT       (uint32_t)(0x00002000UL)    // SMBus alert
+#define I2C_CR1_PEC         (uint32_t)(0x00001000UL)    // Packet error checking
+#define I2C_CR1_POS         (uint32_t)(0x00000800UL)    // Acknowledge/PEC Position (for data reception)
+#define I2C_CR1_ACK         (uint32_t)(0x00000400UL)    // Acknowledge enable
+#define I2C_CR1_STOP        (uint32_t)(0x00000200UL)    // Stop generation
+#define I2C_CR1_START       (uint32_t)(0x00000100UL)    // Start generation
+#define I2C_CR1_NOSTRETCH   (uint32_t)(0x00000080UL)    // Clock stretching disable (Slave mode)
+#define I2C_CR1_ENGC        (uint32_t)(0x00000040UL)    // General call enable
+#define I2C_CR1_ENPEC       (uint32_t)(0x00000020UL)    // PEC enable
+#define I2C_CR1_ENARP       (uint32_t)(0x00000010UL)    // ARP enable
+#define I2C_CR1_SMBTYPE     (uint32_t)(0x00000008UL)    // SMBus type
+#define I2C_CR1_SMBUS       (uint32_t)(0x00000002UL)    // SMBus mode
+#define I2C_CR1_PE          (uint32_t)(0x00000001UL)    // Peripheral enable
 
-// /* <DeviceAbbreviation>_TMR LOAD Register Definitions */
-// #define <DeviceAbbreviation>_TMR_LOAD_Pos              0
-// #define <DeviceAbbreviation>_TMR_LOAD_Msk             (0xFFFFFFFFUL /*<< <DeviceAbbreviation>_TMR_LOAD_Pos*/)
+// I2C Control register 2 (I2C_CR2)
 
-// /* <DeviceAbbreviation>_TMR VALUE Register Definitions */
-// #define <DeviceAbbreviation>_TMR_VALUE_Pos             0
-// #define <DeviceAbbreviation>_TMR_VALUE_Msk            (0xFFFFFFFFUL /*<< <DeviceAbbreviation>_TMR_VALUE_Pos*/)
+#define I2C_CR2_LAST        (uint32_t)(0x00001000UL)    // DMA last transfer
+#define I2C_CR2_DMAEN       (uint32_t)(0x00000800UL)    // DMA requests enable
+#define I2C_CR2_ITBUFEN     (uint32_t)(0x00000400UL)    // Buffer interrupt enable
+#define I2C_CR2_ITEVTEN     (uint32_t)(0x00000200UL)    // Event interrupt enable
+#define I2C_CR2_ITERREN     (uint32_t)(0x00000100UL)    // Error interrupt enable
+#define I2C_CR2_FREQ        (uint32_t)(0x0000003FUL)    // Peripheral clock frequency
 
-// /* <DeviceAbbreviation>_TMR CONTROL Register Definitions */
-// #define <DeviceAbbreviation>_TMR_CONTROL_SIZE_Pos      1
-// #define <DeviceAbbreviation>_TMR_CONTROL_SIZE_Msk     (1UL << <DeviceAbbreviation>_TMR_CONTROL_SIZE_Pos)
+// I2C Own address register 1 (I2C_OAR1)
 
-// #define <DeviceAbbreviation>_TMR_CONTROL_ONESHOT_Pos   0
-// #define <DeviceAbbreviation>_TMR_CONTROL_ONESHOT_Msk  (1UL /*<< <DeviceAbbreviation>_TMR_CONTROL_ONESHOT_Pos*/)
+#define I2C_OAR1_ADDMODE    (uint32_t)(0x00008000UL)    // Addressing mode (slave mode)
+#define I2C_OAR1_ADDR_10BIT (uint32_t)(0x000003FFUL)    // 10-bit address
+#define I2C_OAR1_ADDR_7BIT  (uint32_t)(0x000000FEUL)    // 7-bit address
+#define I2C_OAR1_ADDR_7BIT_Offset 1
 
+enum {
+  I2C_OAR1_ADDMODE_7BIT = 0,
+  I2C_OAR1_ADDMODE_10BIT = I2C_OAR1_ADDMODE,
+};
 
+// I2C Own address register 2 (I2C_OAR2)
+
+#define I2C_OAR2_ADDR_7BIT  (uint32_t)(0x000000FEUL)    // 7-bit address
+#define I2C_OAR2_ADDR_7BIT_Offset 1
+#define I2C_OAR2_ENDUAL     (uint32_t)(0x00000001UL)    // Dual addressing mode enable
+
+// I2C Data register (I2C_DR)
+#define I2C_DR_DATA         (uint32_t)(0x000000FFUL)    // 8-bit data register
+
+// I2C Status register 1 (I2C_SR1)
+#define I2C_SR1_SMBALERT    (uint32_t)(0x00008000UL)    // SMBus alert
+#define I2C_SR1_TIMEOUT     (uint32_t)(0x00004000UL)    // Timeout or Tlow error
+#define I2C_SR1_PECERR      (uint32_t)(0x00001000UL)    // PEC Error in reception
+#define I2C_SR1_OVR         (uint32_t)(0x00000800UL)    // Overrun/Underrun
+#define I2C_SR1_AF          (uint32_t)(0x00000400UL)    // Acknowledge failure
+#define I2C_SR1_ARLO        (uint32_t)(0x00000200UL)    // Arbitration lost (master mode)
+#define I2C_SR1_BERR        (uint32_t)(0x00000100UL)    // Bus error
+#define I2C_SR1_TXE         (uint32_t)(0x00000080UL)    // Data register empty (transmitters)
+#define I2C_SR1_RXNE        (uint32_t)(0x00000040UL)    // Data register not empty (receivers)
+#define I2C_SR1_STOPF       (uint32_t)(0x00000010UL)    // Stop detection (slave mode)
+#define I2C_SR1_ADD10       (uint32_t)(0x00000008UL)    // 10-bit header sent (Master mode)
+#define I2C_SR1_BTF         (uint32_t)(0x00000004UL)    // Byte transfer finished
+#define I2C_SR1_ADDR        (uint32_t)(0x00000002UL)    // Address sent (master mode)/matched (slave mode)
+#define I2C_SR1_SB          (uint32_t)(0x00000001UL)    // Start bit (Master mode)
 
 /* --------  End of section using anonymous unions and disabling warnings  -------- */
 #if   defined (__CC_ARM)
@@ -1525,6 +1567,8 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define USART1            ((USART_TypeDef *)  USART1_BASE)
 #define USART2            ((USART_TypeDef *)  USART2_BASE)
 #define USART3            ((USART_TypeDef *)  USART3_BASE)
+#define I2C1              ((I2C_TypeDef *)    I2C1_BASE)
+#define I2C2              ((I2C_TypeDef *)    I2C2_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
