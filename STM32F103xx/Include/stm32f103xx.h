@@ -1267,6 +1267,123 @@ enum {
 #define ADC_DR_DATA         (uint32_t)(0x0000FFFFUL)
 #define ADC_DR_ADC2DATA_Offset 16
 
+/*---------------------------------------------------------------------------
+Universal synchronous asynchronous receiver transmitter (USART)
+-----------------------------------------------------------------------------*/
+typedef struct {
+  __IOM uint32_t  SR;     // Status register (USART_SR)
+  __IOM uint32_t  DR;     // Data register (USART_DR)
+  __IOM uint32_t  BRR;    // Baud rate register (USART_BRR)
+  __IOM uint32_t  CR1;    // Control register 1 (USART_CR1)
+  __IOM uint32_t  CR2;    // Control register 2 (USART_CR2)
+  __IOM uint32_t  CR3;    // Control register 3 (USART_CR3)
+  __IOM uint32_t  GTPR;   // Guard time and prescaler register (USART_GTPR)
+
+} USART_TypeDef;
+
+// Status register (USART_SR)
+#define USART_SR_CTS        (uint32_t)(0x00000200UL)  // CTS flag
+#define USART_SR_LBD        (uint32_t)(0x00000100UL)  // LIN break detection flag
+#define USART_SR_TXE        (uint32_t)(0x00000080UL)  // Transmit data register empty
+#define USART_SR_TC         (uint32_t)(0x00000040UL)  // Transmission complete
+#define USART_SR_RXNE       (uint32_t)(0x00000020UL)  // Read data register not empty
+#define USART_SR_IDLE       (uint32_t)(0x00000010UL)  // IDLE line detected
+#define USART_SR_ORE        (uint32_t)(0x00000008UL)  // Overrun error
+#define USART_SR_NE         (uint32_t)(0x00000004UL)  // Noise error flag
+#define USART_SR_FE         (uint32_t)(0x00000002UL)  // Framing error
+#define USART_SR_PE         (uint32_t)(0x00000001UL)  // Parity error
+
+// Data register (USART_DR)
+#define USART_DR_DATA7      (uint32_t)(0x0000007FUL)  // Data 7 bit
+#define USART_DR_DATA8      (uint32_t)(0x000000FFUL)  // Data 8 bit
+#define USART_DR_DATA9      (uint32_t)(0x000001FFUL)  // Data 9 bit
+
+// Baud rate register (USART_BRR)
+#define USART_BRR_DIV_Mantissa  (uint32_t)(0x0000FFF0UL)  // mantissa of USARTDIV
+#define USART_BRR_DIV_Fraction  (uint32_t)(0x0000000FUL)  // fraction of USARTDIV
+
+// Control register 1 (USART_CR1)
+#define USART_CR1_UE      (uint32_t)(0x00002000UL)  // USART enable
+#define USART_CR1_M       (uint32_t)(0x00001000UL)  // Word length
+#define USART_CR1_WAKE    (uint32_t)(0x00000800UL)  // Wakeup method
+#define USART_CR1_PCE     (uint32_t)(0x00000400UL)  // Parity control enable
+#define USART_CR1_PS      (uint32_t)(0x00000200UL)  // Parity selection
+#define USART_CR1_PEIE    (uint32_t)(0x00000100UL)  // PE interrupt enable
+#define USART_CR1_TXEIE   (uint32_t)(0x00000080UL)  // TXE interrupt enable
+#define USART_CR1_TCIE    (uint32_t)(0x00000040UL)  // Transmission complete interrupt enable
+#define USART_CR1_RXNEIE  (uint32_t)(0x00000020UL)  // RXNE interrupt enable
+#define USART_CR1_IDLEIE  (uint32_t)(0x00000010UL)  // IDLE interrupt enable
+#define USART_CR1_TE      (uint32_t)(0x00000008UL)  // Transmitter enable
+#define USART_CR1_RE      (uint32_t)(0x00000004UL)  // Receiver enable
+#define USART_CR1_RWU     (uint32_t)(0x00000002UL)  // Receiver wakeup
+#define USART_CR1_SBK     (uint32_t)(0x00000001UL)  // Send break
+
+enum {
+  USART_CR1_M_8 = 0,
+  USART_CR1_M_9 = USART_CR1_M,
+};
+enum {
+  USART_CR1_WAKE_IDLE = 0,
+  USART_CR1_WAKE_ADDRESS = USART_CR1_WAKE,
+};
+enum {
+  USART_CR1_PS_EVEN = 0,
+  USART_CR1_PS_ODD = USART_CR1_PS,
+};
+enum {
+  USART_CR1_RWU_ACTIVE_RECEIVER = 0,
+  USART_CR1_RWU_MUTE_RECEIVER = USART_CR1_RWU,
+};
+
+// Control register 2 (USART_CR2)
+
+#define USART_CR2_LINEN     (uint32_t)(0x00004000UL)  // LIN mode enable
+#define USART_CR2_STOP      (uint32_t)(0x00003000UL)  // STOP bits
+#define USART_CR2_CLKEN     (uint32_t)(0x00000800UL)  // Clock enable
+#define USART_CR2_CPOL      (uint32_t)(0x00000400UL)  // Clock polarity
+#define USART_CR2_CPHA      (uint32_t)(0x00000200UL)  // Clock phase
+#define USART_CR2_LBCL      (uint32_t)(0x00000100UL)  // Last bit clock pulse
+#define USART_CR2_LBDIE     (uint32_t)(0x00000040UL)  // LIN break detection interrupt enable
+#define USART_CR2_LBDL      (uint32_t)(0x00000020UL)  // lin break detection length
+#define USART_CR2_ADD       (uint32_t)(0x0000000FUL)  // Address of the USART node
+
+#define USART_CR2_STOP_Offset 12
+enum {
+  USART_CR2_STOP_1    = 0,
+  USART_CR2_STOP_0d5  = 1 << USART_CR2_STOP_Offset,
+  USART_CR2_STOP_2    = 2 << USART_CR2_STOP_Offset,
+  USART_CR2_STOP_1d5  = 3 << USART_CR2_STOP_Offset,
+};
+enum {
+  USART_CR2_CPOL_LOW = 0,
+  USART_CR2_CPOL_HIGH = USART_CR2_CPOL,
+};
+enum {
+  USART_CR2_CPHA_FIRST = 0,
+  USART_CR2_CPHA_SECOND = USART_CR2_CPHA,
+};
+
+// Control register 3 (USART_CR3)
+
+#define USART_CR3_CTSIE     (uint32_t)(0x00000400UL)  // CTS interrupt enable
+#define USART_CR3_CTSE      (uint32_t)(0x00000200UL)  // CTS enable
+#define USART_CR3_RTSE      (uint32_t)(0x00000100UL)  // RTS enable
+#define USART_CR3_DMAT      (uint32_t)(0x00000080UL)  // DMA enable transmitter
+#define USART_CR3_DMAR      (uint32_t)(0x00000040UL)  // DMA enable receiver
+#define USART_CR3_SCEN      (uint32_t)(0x00000020UL)  // Smartcard mode enable
+#define USART_CR3_NACK      (uint32_t)(0x00000010UL)  // Smartcard NACK enable
+#define USART_CR3_HDSEL     (uint32_t)(0x00000008UL)  // Half-duplex selection
+#define USART_CR3_IRLP      (uint32_t)(0x00000004UL)  // IrDA low-power
+#define USART_CR3_IREN      (uint32_t)(0x00000002UL)  // IrDA mode enable
+#define USART_CR3_EIE       (uint32_t)(0x00000001UL)  // Error interrupt enable
+
+// Guard time and prescaler register (USART_GTPR)
+
+#define USART_GTPR_GT       (uint32_t)(0x0000FF00UL)  // Guard time value
+#define USART_GTPR_PSC      (uint32_t)(0x000000FFUL)  // Prescaler value
+
+#define USART_GTPR_PSC_SMARTCARD(n) (((uint)(n/2))&(0x1F))
+
 /* ToDo: add here your device specific peripheral access structure typedefs
          including bit definitions for Pos/Msk macros
          following is an example for a timer */
@@ -1405,6 +1522,9 @@ Flash memory allocation for STM32F103xx medium density perfomance line devices
 #define DMA               ((DMA_TypeDef *)    DMA_BASE)
 #define ADC1              ((ADC_TypeDef *)    ADC1_BASE)
 #define ADC2              ((ADC_TypeDef *)    ADC2_BASE)
+#define USART1            ((USART_TypeDef *)  USART1_BASE)
+#define USART2            ((USART_TypeDef *)  USART2_BASE)
+#define USART3            ((USART_TypeDef *)  USART3_BASE)
 
 /* ToDo: Add here your device peripherals pointer definitions
          following is an example for timer */
