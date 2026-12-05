@@ -1447,6 +1447,7 @@ enum {
 #define I2C_DR_DATA         (uint32_t)(0x000000FFUL)    // 8-bit data register
 
 // I2C Status register 1 (I2C_SR1)
+
 #define I2C_SR1_SMBALERT    (uint32_t)(0x00008000UL)    // SMBus alert
 #define I2C_SR1_TIMEOUT     (uint32_t)(0x00004000UL)    // Timeout or Tlow error
 #define I2C_SR1_PECERR      (uint32_t)(0x00001000UL)    // PEC Error in reception
@@ -1461,6 +1462,21 @@ enum {
 #define I2C_SR1_BTF         (uint32_t)(0x00000004UL)    // Byte transfer finished
 #define I2C_SR1_ADDR        (uint32_t)(0x00000002UL)    // Address sent (master mode)/matched (slave mode)
 #define I2C_SR1_SB          (uint32_t)(0x00000001UL)    // Start bit (Master mode)
+
+// I2C Status register 2 (I2C_SR2)
+
+#define I2C_SR2_PEC         (uint32_t)(0x0000FF00UL)    // Packet error checking register
+#define I2C_SR2_DUALF       (uint32_t)(0x00000080UL)    // Dual flag (Slave mode)
+#define I2C_SR2_SMBHOST     (uint32_t)(0x00000040UL)    // SMBus host header (Slave mode)
+#define I2C_SR2_SMBDEFAULT  (uint32_t)(0x00000020UL)    // SMBus device default address (Slave mode)
+#define I2C_SR2_GENCALL     (uint32_t)(0x00000010UL)    // General call address (Slave mode)
+#define I2C_SR2_TRA         (uint32_t)(0x00000004UL)    // Transmitter/receiver
+#define I2C_SR2_BUSY        (uint32_t)(0x00000002UL)    // Bus busy
+#define I2C_SR2_MSL         (uint32_t)(0x00000001UL)    // Master/slave
+
+// I2C TRISE register (I2C_TRISE)
+
+#define I2C_TRISE_TRISE     (uint32_t)(0x000000FFUL)    // Maximum rise time in Fm/Sm mode (Master mode)
 
 /* --------  End of section using anonymous unions and disabling warnings  -------- */
 #if   defined (__CC_ARM)
